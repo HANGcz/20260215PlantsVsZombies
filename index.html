@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>小白守卫战：小金毛来袭！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            background: #1a1a2e;
+            font-family: 'Microsoft YaHei', sans-serif;
+            touch-action: none;
+        }
+        
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        canvas {
+            display: block;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 1000;
+        }
+        
+        #loading-text {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+        
+        #error-message {
+            color: #ff6b6b;
+            margin-top: 20px;
+            font-size: 14px;
+            max-width: 80%;
+            text-align: center;
+            display: none;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <div>🐕 加载中...</div>
+        <div id="loading-text">小白守卫战</div>
+        <div id="error-message"></div>
+    </div>
+    <div id="game-container"></div>
+    
+    <script>
+        // 错误处理
+        window.onerror = function(msg, url, line, col, error) {
+            console.error('Error:', msg, 'at', url, 'line', line);
+            document.getElementById('error-message').style.display = 'block';
+            document.getElementById('error-message').textContent = '加载错误: ' + msg;
+            return false;
+        };
+    </script>
+    
+    <!-- Phaser 3 - 使用多个CDN备选 -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js" 
+            onerror="loadPhaserFallback()"></script>
+    
+    <script>
+        // Phaser加载失败时使用备选CDN
+        function loadPhaserFallback() {
+            console.log('Primary CDN failed, trying fallback...');
+            var script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/phaser/3.70.0/phaser.min.js';
+            script.onerror = function() {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('error-message').textContent = 'Phaser库加载失败，请检查网络连接后刷新页面';
+            };
+            document.head.appendChild(script);
+        }
+    </script>
+    
+    <!-- 游戏配置 -->
+    <script src="js/Config.js"></script>
+    
+    <!-- 图形资源 -->
+    <script src="js/Graphics.js"></script>
+    
+    <!-- 管理器 -->
+    <script src="js/managers/GameManager.js"></script>
+    <script src="js/managers/GridManager.js"></script>
+    <script src="js/managers/CardManager.js"></script>
+    <script src="js/managers/PlantManager.js"></script>
+    <script src="js/managers/ZombieManager.js"></script>
+    <script src="js/managers/SunManager.js"></script>
+    <script src="js/managers/UIManager.js"></script>
+    <script src="js/managers/InputManager.js"></script>
+    <script src="js/managers/AudioManager.js"></script>
+    
+    <!-- 实体 -->
+    <script src="js/entities/Plant.js"></script>
+    <script src="js/entities/Zombie.js"></script>
+    <script src="js/entities/Projectile.js"></script>
+    <script src="js/entities/Sun.js"></script>
+    
+    <!-- 场景 -->
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/PauseScene.js"></script>
+    <script src="js/scenes/AlmanacScene.js"></script>
+    <script src="js/scenes/LevelSelectScene.js"></script>
+    
+    <!-- 主入口 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
